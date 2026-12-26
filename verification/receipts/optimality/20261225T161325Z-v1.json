@@ -1,0 +1,35 @@
+{
+  "schema": "research-private-archive/receipt-v1",
+  "problem_id": "area-p-center-p13",
+  "claim_id": "optimality",
+  "milestone_id": "optimality/20261225T161325Z-v1",
+  "tag": "proof/optimality/20261225T161325Z-v1",
+  "tag_object": "ec34fcd52c2230b76c42d6431c8d905f61e079d4",
+  "proof_commit": "282d7c0722ca79b4c71b9c0cea3605835fdce8c4",
+  "source_manifest_path": "verification/milestones/optimality/20261225T161325Z-v1/source.sha256",
+  "source_manifest_sha256": "5cfa8c22e38e195b1d531b7ef08c80da158e26e82e2712c667129e614b4df422",
+  "proof_status": "VERIFIED_STANDARD_FOUNDATIONS",
+  "first_verified_utc": "2026-12-25T16:13:25Z",
+  "repository": "csuf-dr-k/area-p-center-p13",
+  "visibility_at_receipt": "PRIVATE",
+  "issue": {
+    "id": 7292921139,
+    "number": 1,
+    "html_url": "https://github.com/csuf-dr-k/area-p-center-p13/issues/1",
+    "created_at": "2026-12-26T15:32:07Z",
+    "user_login": "csuf-dr-k",
+    "title": "proof-receipt: proof/optimality/20261225T161325Z-v1",
+    "body": "<!-- research-private-archive receipt v1 -->\nMilestone marker: proof-receipt:proof/optimality/20261225T161325Z-v1:282d7c0722ca79b4c71b9c0cea3605835fdce8c4\nproblem_id: area-p-center-p13\nclaim_id: optimality\nmilestone_id: optimality/20261225T161325Z-v1\ntag: proof/optimality/20261225T161325Z-v1\ntag_object: ec34fcd52c2230b76c42d6431c8d905f61e079d4\ncommit: 282d7c0722ca79b4c71b9c0cea3605835fdce8c4\nsource_manifest: verification/milestones/optimality/20261225T161325Z-v1/source.sha256\nsource_manifest_sha256: 5cfa8c22e38e195b1d531b7ef08c80da158e26e82e2712c667129e614b4df422\nproof_status: VERIFIED_STANDARD_FOUNDATIONS\nfirst_verified_utc: 2026-12-25T16:13:25Z\n\nSupplementary server-timed record of a private push. Not a notarization or proof of priority.",
+    "body_sha256": "8bf8a74edad50637f32e8a61973917340dd204cab00d6b5dd985e44593d58cca"
+  },
+  "refetched_utc": "2026-12-26T15:32:09Z",
+  "refetch_matches": true,
+  "remote_verification": {
+    "method": "fresh shallow fetch of the tag into a temporary repository; every manifest entry re-hashed",
+    "files_verified": 4954,
+    "verified_utc": "2026-12-26T15:32:06Z",
+    "result": "PASS"
+  },
+  "remote_main_after_proof_push": "282d7c0722ca79b4c71b9c0cea3605835fdce8c4",
+  "note": "A private issue is a supplementary server-timed record. Issue bodies can be edited or deleted by authorized actors and Git dates are user-controlled; this is not a notarization, legal proof of priority, or evidence that no one else has an earlier result."
+}
