@@ -1,0 +1,18 @@
+# Provenance
+
+Per-milestone origin, development verification and AI-assistance statements. Absolute local paths are
+replaced by placeholders (`<WORKSPACE>`, `<ARCHIVE_HOME>`, `<EVIDENCE>`, `~`).
+
+## `optimality/20261225T161325Z-v1`
+
+Research handoff (ZIP, sha256 recorded) with the theorem contract for p = 13; formalization in a local Lean 4.37.1 / Mathlib v4.37.1 workspace: exact root and upper bound, exact stress, near field, finite improvement, reduction of the lower bound to a far-field statement, and a far-field certificate library (P13Cert) generated from an exactly replayed branch-and-bound search with moving-witness relaxation leaves (checker and tooling ported from the p = 16 project). Strict checks (verify, axiom audit, raw #print axioms) recorded in the local research journal.
+
+- First verified (UTC): 2026-12-25T16:13:25Z — evidence: researchctl
+- Verification completed (UTC): 2026-12-26T13:39:39Z
+- Clock: local system clock, UTC, 1 s resolution; NTPSynchronized=no at capture time
+- Handoff fingerprint (SHA-256; the handoff itself is retained privately): `a14eb37117e51549119ef935affc142ce201f5266fb70933871827df7f0cd70c`
+- `P13.lowerBound`: researchctl `CHECK_FINISHED` at 2026-12-25T16:13:25Z (Research/ExactOptimalityP13/.autonomy/events.jsonl line 51, step S0002)
+- `P13.p13_main`: researchctl `CHECK_FINISHED` at 2026-12-25T16:12:08Z (Research/ExactOptimalityP13/.autonomy/events.jsonl line 44, step S0002)
+- Workspace sources: `Research/ExactOptimalityP13/cert/P13Cert/Final.lean` → `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`, `Research/ExactOptimalityP13/REPORT.md` → `proof/REPORT.md`, `Research/ExactOptimalityP13/ROADMAP.md` → `proof/ROADMAP.md`
+- AI assistance: Lean formalization, certificate generation and verification scripts were developed with Claude Code assistance under the authors' direction; the mathematical results are attributed to the authors.
+

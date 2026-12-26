@@ -1,0 +1,8 @@
+-- P13.p13_claims (Research/ExactOptimalityP13/cert/P13Cert/Final.lean)
+'P13.p13_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+-- P13.p13_main (Research/ExactOptimalityP13/cert/P13Cert/Final.lean)
+'P13.p13_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+-- P13.lowerBound (Research/ExactOptimalityP13/cert/P13Cert/Final.lean)
+'P13.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]

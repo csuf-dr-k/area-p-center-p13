@@ -1,0 +1,37 @@
+{
+  "schema": "research-private-archive/layout-v1",
+  "problem_id": "area-p-center-p13",
+  "owner": "csuf-dr-k",
+  "repository": "area-p-center-p13",
+  "problem_title": "Area p-center problem for p = 13",
+  "problem_description": "Exact results for covering the closed unit square by thirteen closed Euclidean disks of equal minimum radius: the exact optimal radius R13 of an asymmetric layout, its global optimality, and finite non-attainment, formally verified in Lean 4 with Mathlib.",
+  "authors": [
+    {
+      "family-names": "Kalczynski",
+      "given-names": "Pawel",
+      "affiliation": "College of Business and Economics, California State University-Fullerton, Fullerton, CA 92834, USA"
+    },
+    {
+      "family-names": "Drezner",
+      "given-names": "Zvi",
+      "affiliation": "College of Business and Economics, California State University-Fullerton, Fullerton, CA 92834, USA"
+    },
+    {
+      "family-names": "Brimberg",
+      "given-names": "Jack",
+      "affiliation": "Dept. of Mathematics & Computer Science, Royal Military College of Canada, Kingston, ON, Canada"
+    }
+  ],
+  "authors_status": "profile:area-p-center",
+  "license_profile": "apache2-ccby4",
+  "keywords": [
+    "p-center",
+    "disk covering",
+    "unit square",
+    "Lean",
+    "Mathlib",
+    "computer-assisted proof"
+  ],
+  "created_utc": "2026-12-26T14:16:21Z",
+  "tool_version": "1.0.0"
+}
