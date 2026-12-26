@@ -10,9 +10,29 @@ Exact results for covering the closed unit square by thirteen closed Euclidean d
 
 | Claim | Status | Lean declaration(s) | First verified (UTC) | Milestone tag |
 |---|---|---|---|---|
+| `nonattainment` — Finite non-attainment for p = 13 | VERIFIED_STANDARD_FOUNDATIONS | `P13.p13_claims` | 2026-12-25T16:10:46Z | `proof/nonattainment/20261225T161046Z-v1` |
 | `optimality` — Exact global minimum covering radius for p = 13 | VERIFIED_STANDARD_FOUNDATIONS | `P13.lowerBound`, `P13.p13_main` | 2026-12-25T16:13:25Z | `proof/optimality/20261225T161325Z-v1` |
 
 ## Exact statements
+
+### Finite non-attainment for p = 13 (`nonattainment`, revision 1)
+
+**Statement.** Q = [0,1]^2 (closed); Pt = R x R; sqd = squared Euclidean distance; Cover S F r := 0 <= r and every v in S has some i with sqd v (F i) <= r^2 (closed disks, repeated centers allowed); rho p S := sInf {r | exists F : Fin p -> Pt, (forall i, F i in Q) and Cover S F r}; R13 := sqrt of the t-coordinate (index 26) of the unique root, in an explicit rational box Bx (half-width 10^-35), of the exact 106-variable degree-2 algebraic system of the handoff encoding an asymmetric thirteen-disk layout (19431237143171902878/10^20 < R13 < 19431237143171902879/10^20). Theorem (non-attainment, with the full claim register): for every finite set V of points of Q (including the empty set), rho 13 V < R13 and rho 13 V < rho 13 Q; together with the existence and uniqueness of the root in Bx and the bracket of R13, the covering of Q at R13 with centers in Q, the lower bound (L), rho 13 Q = R13 and IsLeast {r | exists F, Cover Q F r} R13.
+
+**Scope.** Proved: (N1) rho 13 V < R13 and (N2) rho 13 V < rho 13 Q for every finite V contained in Q, as part of P13.p13_claims, which also states (C0), the bracket, (U), (L), rho 13 Q = R13 and IsLeast. Not claimed: anything about infinite proper subsets of Q.
+
+**Formal declarations.**
+
+- `P13.p13_claims` in `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`; axioms: propext, Classical.choice, Quot.sound
+
+Elaborated types: `verification/milestones/nonattainment/20261225T161046Z-v1/statements.log`.
+
+**Known limitations.**
+
+- The far field rests on 4916 generated certificate modules plus Base, Check and Final (4919 files, 10557074329 bytes of Lean source, 3325467 relaxation leaves); each module was kernel-checked once when Lake built it; no independent replay of the build output (e.g. lean4checker) and no clean-room rebuild has been done.
+- The far-field engine and the generators are untrusted floating-point/heuristic tooling; every certificate is re-checked by the Lean kernel.
+- The candidate layout is the one supplied in the research handoff; citation metadata pending.
+- Not yet reviewed by the researchers (AXIOM-AUDITED, not RESEARCH-REVIEWED).
 
 ### Exact global minimum covering radius for p = 13 (`optimality`, revision 1)
 
@@ -66,6 +86,7 @@ manifest is `verification/milestones/<claim>/<UTC>-v<N>/source.sha256` (`sha256s
 
 Observed development resources (per principal source file):
 
+- `nonattainment` / `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`: wall 24.94 s, peak process RSS 3.78 GiB (development machine; checking only, certificate generation was not re-run)
 - `optimality` / `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`: wall 24.94 s, peak process RSS 3.78 GiB (development machine; checking only, certificate generation was not re-run)
 
 ## Evidence layout

@@ -1,0 +1,1 @@
+'P13.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
