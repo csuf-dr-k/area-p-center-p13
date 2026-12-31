@@ -18,7 +18,7 @@
 
 ## Literature
 
-- No literature citations were recorded with the archived milestones.
+- See [REFERENCES.md](REFERENCES.md).
 
 No publisher PDFs, scanned papers, copied book pages, licensed databases or proprietary inputs are
 intended to be included. Files are limited to the roles recorded in each milestone's `claim.json`.

@@ -28,3 +28,22 @@ Research handoff (ZIP, sha256 recorded) with the theorem contract for p = 13; fo
 - Workspace sources: `Research/ExactOptimalityP13/cert/P13Cert/Final.lean` → `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`, `Research/ExactOptimalityP13/REPORT.md` → `proof/REPORT.md`, `Research/ExactOptimalityP13/ROADMAP.md` → `proof/ROADMAP.md`
 - AI assistance: Lean formalization, certificate generation and verification scripts were developed with Claude Code assistance under the authors' direction; the mathematical results are attributed to the authors.
 
+# Publication provenance
+
+## Replication
+
+On December 31, 2026 the researcher, Pawel Kalczynski, reported that the replicability of the exact proof for
+p = 13 is confirmed. This entry records that report. The logs of that run are not included here, and the milestone
+records above remain the evidence of the original verification. Replication is not an independent human review of
+the mathematics.
+
+## Publication changes
+
+Baseline commit before the publication changes: `28756019d0529c5a4a17dc67c17dd0c259c66649`
+
+On December 31, 2026, `README.md` was rewritten in the format of the p <= 10 repositories, `REFERENCES.md` was
+added, and `CITATION.cff`, `THIRD_PARTY.md`, `RELEASE_CHECKLIST.md` and this section were updated. Their
+`SHA256SUMS` entries were refreshed. The Lean sources, certificates, dependency pins, verification scripts,
+research report and milestone records are unchanged from the baseline commit.
+
+Git timestamps alone are not proof of public priority.

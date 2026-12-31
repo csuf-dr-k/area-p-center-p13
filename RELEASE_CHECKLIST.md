@@ -1,16 +1,13 @@
 # Release checklist
 
-This repository is a **private** archive. Status per claim: see `RESULTS.md`.
+Status per claim: see `RESULTS.md`.
 
-Reproducibility status: `DEVELOPMENT_VERIFIED`; `PRIVATE_ARCHIVED` once the private push and remote
-checks succeed. `CLEAN_ROOM_PASSED` may be recorded only from the author's own independent test.
-
-- [ ] Independent clean-room test on another machine from a fresh clone (`bash verify.sh`) — PENDING
-- [ ] Citations verified against original sources — 0 citation(s) not yet verified
-- [ ] Literature correspondences independently checked — 0 unchecked
-- [ ] Author list, order and metadata confirmed — confirmed profile
-- [ ] License rights and coauthor approval — apache2-ccby4
-- [ ] Entire reachable history, tags, issues, Actions and integrations reviewed for restricted material
-- [ ] Institutional and coauthor approvals for public dissemination
-- [ ] Public GitHub release — NOT AUTHORIZED (requires separate explicit approval)
-- [ ] Zenodo deposit / DOI — NOT AUTHORIZED (requires separate explicit approval)
+- [x] Proof verified on the development machine: strict checks and axiom audit, see `verification/`
+- [x] Replicability of the proof: confirmed by the researcher on 2026-12-31, see `PROVENANCE.md`
+- [x] Citations checked against the original sources on 2026-12-31: Nurmela and Östergård (2000), Table 1 and Section 4
+- [x] Author list, order and metadata: as in the p <= 10 releases
+- [x] Licenses: Apache-2.0 and CC BY 4.0
+- [x] Entire reachable history, tags, issues and Actions checked for restricted material on 2026-12-31
+- [x] Public repository and Zenodo release: authorized by Pawel Kalczynski on 2026-12-31
+- [ ] Zenodo release and DOI: recorded here after the release
+- [ ] Independent human mathematical review

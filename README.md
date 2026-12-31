@@ -1,118 +1,302 @@
-# Area p-center problem for p = 13
+# Area p-Center Problem: Exact Global Optimality for p = 13
 
-> **Private development archive.** Dated, machine-checked research milestones kept in a private
-> repository. Development verification is **not** an independent clean-room reproduction and **not**
-> peer review. This is not a public release.
+## Obtaining the repository
 
-Exact results for covering the closed unit square by thirteen closed Euclidean disks of equal minimum radius: the exact optimal radius R13 of an asymmetric layout, its global optimality, and finite non-attainment, formally verified in Lean 4 with Mathlib.
-
-## Results
-
-| Claim | Status | Lean declaration(s) | First verified (UTC) | Milestone tag |
-|---|---|---|---|---|
-| `nonattainment` — Finite non-attainment for p = 13 | VERIFIED_STANDARD_FOUNDATIONS | `P13.p13_claims` | 2026-12-25T16:10:46Z | `proof/nonattainment/20261225T161046Z-v1` |
-| `optimality` — Exact global minimum covering radius for p = 13 | VERIFIED_STANDARD_FOUNDATIONS | `P13.lowerBound`, `P13.p13_main` | 2026-12-25T16:13:25Z | `proof/optimality/20261225T161325Z-v1` |
-
-## Exact statements
-
-### Finite non-attainment for p = 13 (`nonattainment`, revision 1)
-
-**Statement.** Q = [0,1]^2 (closed); Pt = R x R; sqd = squared Euclidean distance; Cover S F r := 0 <= r and every v in S has some i with sqd v (F i) <= r^2 (closed disks, repeated centers allowed); rho p S := sInf {r | exists F : Fin p -> Pt, (forall i, F i in Q) and Cover S F r}; R13 := sqrt of the t-coordinate (index 26) of the unique root, in an explicit rational box Bx (half-width 10^-35), of the exact 106-variable degree-2 algebraic system of the handoff encoding an asymmetric thirteen-disk layout (19431237143171902878/10^20 < R13 < 19431237143171902879/10^20). Theorem (non-attainment, with the full claim register): for every finite set V of points of Q (including the empty set), rho 13 V < R13 and rho 13 V < rho 13 Q; together with the existence and uniqueness of the root in Bx and the bracket of R13, the covering of Q at R13 with centers in Q, the lower bound (L), rho 13 Q = R13 and IsLeast {r | exists F, Cover Q F r} R13.
-
-**Scope.** Proved: (N1) rho 13 V < R13 and (N2) rho 13 V < rho 13 Q for every finite V contained in Q, as part of P13.p13_claims, which also states (C0), the bracket, (U), (L), rho 13 Q = R13 and IsLeast. Not claimed: anything about infinite proper subsets of Q.
-
-**Formal declarations.**
-
-- `P13.p13_claims` in `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`; axioms: propext, Classical.choice, Quot.sound
-
-Elaborated types: `verification/milestones/nonattainment/20261225T161046Z-v1/statements.log`.
-
-**Known limitations.**
-
-- The far field rests on 4916 generated certificate modules plus Base, Check and Final (4919 files, 10557074329 bytes of Lean source, 3325467 relaxation leaves); each module was kernel-checked once when Lake built it; no independent replay of the build output (e.g. lean4checker) and no clean-room rebuild has been done.
-- The far-field engine and the generators are untrusted floating-point/heuristic tooling; every certificate is re-checked by the Lean kernel.
-- The candidate layout is the one supplied in the research handoff; citation metadata pending.
-- Not yet reviewed by the researchers (AXIOM-AUDITED, not RESEARCH-REVIEWED).
-
-### Exact global minimum covering radius for p = 13 (`optimality`, revision 1)
-
-**Statement.** Q = [0,1]^2 (closed); Pt = R x R; sqd = squared Euclidean distance; Cover S F r := 0 <= r and every v in S has some i with sqd v (F i) <= r^2 (closed disks, repeated centers allowed); rho p S := sInf {r | exists F : Fin p -> Pt, (forall i, F i in Q) and Cover S F r}; R13 := sqrt of the t-coordinate (index 26) of the unique root, in an explicit rational box Bx (half-width 10^-35), of the exact 106-variable degree-2 algebraic system of the handoff encoding an asymmetric thirteen-disk layout (19431237143171902878/10^20 < R13 < 19431237143171902879/10^20). Theorem (optimality): (L) for every F : Fin 13 -> Pt (centers anywhere in the plane) and every real r, Cover Q F r implies R13 <= r; the candidate layout covers Q at R13 with centers in Q; hence rho 13 Q = R13, and R13 is the least r such that some F covers Q at radius r (IsLeast {r | exists F, Cover Q F r} R13).
-
-**Scope.** Proved: the lower bound (L) with unrestricted centers, the existence of an optimal layout with centers in Q, rho 13 Q = R13 and IsLeast. Conventions: closed unit square, closed Euclidean disks, centers unrestricted in (L), restricted to Q in rho. Not claimed: uniqueness of the optimal layout or minimality of a critical set.
-
-**Formal declarations.**
-
-- `P13.lowerBound` in `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`; axioms: propext, Classical.choice, Quot.sound
-- `P13.p13_main` in `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`; axioms: propext, Classical.choice, Quot.sound
-
-Elaborated types: `verification/milestones/optimality/20261225T161325Z-v1/statements.log`.
-
-**Known limitations.**
-
-- The far field rests on 4916 generated certificate modules plus Base, Check and Final (4919 files, 10557074329 bytes of Lean source, 3325467 relaxation leaves); each module was kernel-checked once when Lake built it; no independent replay of the build output (e.g. lean4checker) and no clean-room rebuild has been done.
-- The far-field engine and the generators are untrusted floating-point/heuristic tooling; every certificate is re-checked by the Lean kernel.
-- The candidate layout is the one supplied in the research handoff; citation metadata pending.
-- Not yet reviewed by the researchers (AXIOM-AUDITED, not RESEARCH-REVIEWED).
-
-## What is not claimed
-
-- Only the claims listed above are asserted, each exactly as stated and within its scope. A claim does
-  not imply any other property (for example, exact optimality does not by itself imply attainment,
-  non-attainment, minimality or uniqueness) unless that property is listed as a separate claim.
-- Conditional, literature-dependent or hybrid claims are not unconditional fully formal results.
-- Development verification was run by the authors' tooling; the independent clean-room test is pending
-  unless `RELEASE_CHECKLIST.md` records it.
-
-## Reproduce
-
-Requirements: Linux (tested on Ubuntu), Git, Bash, GNU coreutils (`sha256sum`), Python 3 (standard
-library only) and [Elan](https://github.com/leanprover/elan). Lean is pinned by `lean-toolchain` (`leanprover/lean4:v4.37.1`);
-Mathlib and every other package are pinned by `lake-manifest.json`.
+Clone the repository using Git, then follow the
+independent verification instructions below.
 
 ```bash
-bash verify.sh
+git clone https://github.com/csuf-dr-k/area-p-center-p13.git
+cd area-p-center-p13
 ```
 
-`verify.sh` (1) checks `SHA256SUMS`; (2) fetches the pinned dependencies and the official Mathlib build
-cache with `lake exe cache get` — a trust boundary: prebuilt Mathlib `.olean` files from the Mathlib cache
-(build Mathlib from source instead to avoid it; this is much slower); (3) compares the checked-out revision
-of every package with `lake-manifest.json`; (4) builds any required certificate libraries; (5) elaborates
-each principal theorem from a temporary copy (sources are never modified) and audits its transitive
-axioms against an exact per-theorem allowlist; (6) re-checks `SHA256SUMS`. Expected last line:
-`PASS: all archived claims verified`. Results are written to `verification-run/<UTC>/`.
+Git, Elan and internet access for obtaining the pinned
+Lean and Mathlib dependencies are required. The clone
+downloads about 4 GB and takes about 15 GB on disk.
 
-To reproduce one milestone exactly: `git checkout <milestone tag>` then `bash verify.sh`; its frozen input
-manifest is `verification/milestones/<claim>/<UTC>-v<N>/source.sha256` (`sha256sum -c` from the repository root).
+## Mathematical Results
 
-Observed development resources (per principal source file):
+### Exact Global Optimality
 
-- `nonattainment` / `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`: wall 24.94 s, peak process RSS 3.78 GiB (development machine; checking only, certificate generation was not re-run)
-- `optimality` / `Research/ExactOptimalityP13/cert/P13Cert/Final.lean`: wall 24.94 s, peak process RSS 3.78 GiB (development machine; checking only, certificate generation was not re-run)
+The minimum radius required to cover the closed unit square
+with thirteen congruent closed disks is exactly
 
-## Evidence layout
+$$
+R_{13}=\sqrt{t^*}\approx 0.19431237143171902878,
+$$
 
-- `verification/milestones/<claim>/<UTC>-v<N>/`: `claim.json`, `statement.md`, `statements.log`, `axioms.log`,
-  `compile.log`, `environment.txt`, `audit-report.json`, `source.sha256` (frozen at the proof commit).
-- `verification/receipts/<claim>/<UTC>-v<N>.json`: server-generated private issue receipt (later commit).
-- `RESULTS.md` and `verification/ledger.jsonl`: append-only chronology.
-- Logs are sanitized copies (absolute local paths replaced by placeholders); originals are retained privately.
+where the algebraic number $t^*$ is characterized by the
+unique solution of a polynomial system within a certified
+rational box.
 
-## License
+The system has 106 equations of degree at most two in
+106 unknowns. It describes a layout without any symmetry.
+The certified bracket is
 
-- Original proof code, verification scripts and other software (`*.lean`, `*.py`, `*.sh`, generated
-  original certificate code): **Apache-2.0** — see `LICENSE`.
-- Original mathematical exposition and documentation (`proof/`, Markdown files, author-owned PDFs
-  and figures): **CC-BY-4.0** — see `LICENSE-DOCS`.
-- Verification logs, hashes, ledgers and receipts are factual records included for verification;
-  no separate license is asserted for them.
-- Dependencies (Lean, Mathlib and the packages pinned in `lake-manifest.json`) keep their own terms; see
-  `THIRD_PARTY.md`. GitHub's license detection may show only the code license.
-- See `NOTICE` for scope and exclusions. A license is a grant of rights, not a confidentiality control.
+$$
+0.19431237143171902878<R_{13}<0.19431237143171902879.
+$$
 
-## Citation
+The proof establishes a constructive upper bound and a
+global lower bound, with disk centers unrestricted in
+the Euclidean plane.
 
-See `CITATION.cff`.
+The layout and its radius agree with the best covering
+reported by Nurmela and Östergård (2000), which was found
+numerically.
 
-## Provenance and AI assistance
+### Finite Non-Attainment
 
-See `PROVENANCE.md`.
+For every finite subset $V$ of the closed unit square $Q$,
+
+$$
+\rho(13,V)<\rho(13,Q)=R_{13}.
+$$
+
+Consequently, no finite demand set contained in the unit
+square attains the continuous 13-center optimal radius.
+
+Uniqueness of the optimal layout is not claimed.
+
+## Formal Verification
+
+The principal Lean theorems are:
+
+| Theorem | Mathematical result |
+|---|---|
+| `P13.p13_claims` | All results above in one statement |
+| `P13.p13_main` | Exact global optimality and finite non-attainment |
+| `P13.lowerBound` | Global lower bound |
+| `P13.U` | Constructive upper bound |
+| `P13.C0` | Existence and uniqueness of the algebraic root |
+| `P13.R13_bracket` | Numerical bracket of the optimal radius |
+| `P13.N1` | Strict improvement for finite demand sets |
+
+Verification status:
+
+- All 4,919 Lean library modules: PASS
+- Strict verification of principal theorems: PASS
+- Axiom audits: PASS
+- Unauthorized axioms: None
+- Independent researcher review: Pending
+
+The principal theorems depend only on the standard axioms
+`propext`, `Classical.choice`, and `Quot.sound`.
+
+## Proof Methodology
+
+The proof combines analytical geometry, certified
+algebraic root isolation, an exact stress identity,
+near-field analysis, and a kernel-checked far-field
+branch-and-bound certificate. Configurations that come close
+to the optimal radius are excluded by relaxation certificates
+based on moving witness points.
+
+The computational certificate includes:
+
+- 20,610 frontier regions
+- 3,325,467 relaxation certificates
+- 4,919 Lean library modules
+- 10.56 GB of Lean source
+
+The certificate generators are untrusted. Certificate
+validity is established by proved-sound Lean checkers
+and verified by the Lean kernel.
+
+## Repository Structure
+
+| Path | Description |
+|---|---|
+| `Research/ExactOptimalityP13/cert/P13Cert/` | Complete formally verified certificate library |
+| `Research/ExactOptimalityP13/cert/P13Cert/Final.lean` | Principal mathematical theorems |
+| `Research/ExactOptimalityP13/cert/P13Cert/Base.lean` | Definitions and supporting proofs |
+| `Research/ExactOptimalityP13/cert/P13Cert/Check.lean` | Certificate checkers and their soundness proofs |
+| `proof/REPORT.md` | Detailed mathematical and verification report |
+| `proof/ROADMAP.md` | Development notes |
+| `verification/` | Statements, axiom audits, logs and manifests of the dated proof milestones |
+| `RESULTS.md` | Chronology of the proof milestones |
+| `verify.sh`, `scripts/` | Complete automated check |
+| `SHA256SUMS` | SHA-256 source integrity manifest |
+
+## Reproducibility
+
+- Lean: v4.37.1
+- Mathlib: v4.37.1
+- Mathlib commit: `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`
+
+After installing Lean through Elan, the intended
+verification commands are:
+
+    lake exe cache get
+    lake build P13Cert.Final
+
+Building `P13Cert.Final` verifies the principal exact global
+optimality and finite non-attainment theorems, not just
+the supporting localization certificates.
+
+The script `verify.sh` runs the same build together with the
+source integrity check, a comparison of the dependencies with
+`lake-manifest.json`, and the axiom audit. It also needs
+Python 3 (standard library only):
+
+    bash verify.sh
+
+The complete certificate library is computationally
+expensive to build. The original build took about 250 core-hours
+and wrote about 36 GB of build products. It needed at most
+6.4 GB of memory per certificate module and 25.6 GB for
+`P13Cert.Base`.
+
+A plain `lake build` starts many modules at once. If memory
+is limited, build the modules in smaller groups with
+`lake build P13Cert.<module>:olean`.
+
+The researcher confirmed the replicability of this proof on
+December 31, 2026; see [PROVENANCE.md](PROVENANCE.md). The
+programs that generated the certificates are not included and
+are not required for Lean kernel verification.
+
+
+### Independent theorem and axiom inspection
+
+After building `P13Cert.Final`, the principal theorems
+can be inspected directly by importing that module.
+
+The commands use a temporary Lean file and leave the
+original verified source unchanged.
+
+```bash
+(
+    set -e
+    AUDIT=$(mktemp --suffix=.lean AuditXXXXXX)
+    trap 'rm -f "$AUDIT"' EXIT
+    printf 'import P13Cert.Final\n' > "$AUDIT"
+
+    cat >> "$AUDIT" <<'LEAN'
+
+#check P13.p13_claims
+#check P13.p13_main
+
+#print axioms P13.p13_claims
+#print axioms P13.p13_main
+#print axioms P13.lowerBound
+LEAN
+
+    lake env lean "$AUDIT"
+)
+```
+
+The expected axiom dependencies for the principal theorems are:
+
+```text
+[propext, Classical.choice, Quot.sound]
+```
+
+No additional axioms or admitted proof obligations are expected.
+In particular, an occurrence of `sorryAx` in the principal theorem
+dependencies must not be accepted as a successful verification.
+
+The `#check` commands display the formal mathematical statements.
+The `#print axioms` commands report their transitive axiom
+dependencies.
+
+An ordinary compilation may produce no output when successful.
+Check the process exit status and review any errors or warnings.
+The axiom audit provides an additional independent check of the
+assumptions underlying the stated results.
+
+
+### Source Integrity
+
+From the repository root, execute:
+
+    sha256sum --strict --quiet -c SHA256SUMS
+
+The manifest covers the Lean sources, the build configuration,
+the verification scripts, the research report and the
+publication documents.
+
+Verified SHA-256 of `P13Cert/Final.lean`:
+
+    15888b0d1260fd1e71817d776bedfd07ed36f3cf0177f6487e4e87559fe6c888
+
+## Research Provenance
+
+- Researcher: Pawel Kalczynski
+- Institution: California State University, Fullerton
+- Original repository: MathResearch
+- Original project: Research/ExactOptimalityP13
+- Final verified step: S0002
+- First complete verification: December 25, 2026, 16:10:46 UTC
+- Original research report: December 25, 2026
+
+The proof was archived in this repository as two dated
+milestones, tagged
+
+- `proof/optimality/20261225T161325Z-v1`
+- `proof/nonattainment/20261225T161046Z-v1`
+
+The verified proof sources were preserved without modification.
+
+The original research report is retained as a historical
+record. Its remarks on archive status and pending steps
+describe the situation when it was written.
+
+## Publication scope and independent reproducibility
+
+This repository is an academic reproducibility supplement,
+not a complete chronological archive of the research process.
+
+The authoritative mathematical sources and their required Lean
+certificate modules have been preserved without modification.
+
+The original research repositories and their historical Git
+commits are maintained separately and privately.
+
+Independent formal verification requires only Lean, Mathlib,
+Lake, and the supplied Lean source files. Python, commercial
+optimization solvers, AI systems, and custom verification
+scripts are not required.
+
+The research report and comments in the Lean sources may
+refer to generators, intermediate files or original execution
+logs that are not included. Such references do not imply
+additional requirements for formal verification.
+
+The original successful compilation and axiom-audit records
+are supplied under the verification directories.
+
+The researcher confirmed the replicability of this proof on December 31, 2026. Independent human mathematical review remains separate.
+
+## Literature
+
+See [REFERENCES.md](REFERENCES.md) for DOI links and
+institutional publication records.
+
+## Publication source integrity
+
+The Lean sources are byte-for-byte those of the proof
+milestones. To check them against the manifest that was
+frozen with the optimality milestone, execute from the
+repository root:
+
+```bash
+grep 'cert/P13Cert/' verification/milestones/optimality/20261225T161325Z-v1/source.sha256 | sha256sum --strict --quiet -c -
+```
+
+To obtain the complete state of a milestone, check out its tag.
+
+## Publication authors, citation and licensing
+
+Pawel Kalczynski and Zvi Drezner — College of Business and Economics,
+California State University-Fullerton, Fullerton, CA 92834, USA;
+Jack Brimberg — Dept. of Mathematics & Computer Science,
+Royal Military College of Canada, Kingston, ON, Canada.
+
+Please use [CITATION.cff](CITATION.cff) to cite this repository.
+Original software and formal proof sources are licensed under
+[Apache-2.0](LICENSE); original mathematical documentation under
+[CC BY 4.0](LICENSE-DOCS), subject to the scope and third-party exclusions
+in [NOTICE](NOTICE).
+
+The replication of the proof is recorded in [PROVENANCE.md](PROVENANCE.md). This is proof reverification, not a claim of complete historical certificate regeneration or independent referee review.
