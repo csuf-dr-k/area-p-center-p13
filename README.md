@@ -111,6 +111,11 @@ and verified by the Lean kernel.
 | `Research/ExactOptimalityP13/cert/P13Cert/Final.lean` | Principal mathematical theorems |
 | `Research/ExactOptimalityP13/cert/P13Cert/Base.lean` | Definitions and supporting proofs |
 | `Research/ExactOptimalityP13/cert/P13Cert/Check.lean` | Certificate checkers and their soundness proofs |
+| `Research/ExactOptimalityP13/generators/` | Generators of the supporting proofs |
+| `Research/ExactOptimalityP13/parts/`, `Research/ExactOptimalityP13/leaf/` | Sources of the supporting proofs and checkers |
+| `Research/ExactOptimalityP13/discovery/` | Far-field search, certificate programs and recorded search data |
+| `Research/ExactOptimalityP13/handoff/data/` | Numerical input data |
+| `Research/ExactOptimalityP13/REGENERATION.md` | How to generate the certificates again |
 | `proof/REPORT.md` | Detailed mathematical and verification report |
 | `proof/ROADMAP.md` | Development notes |
 | `verification/` | Statements, axiom audits, logs and manifests of the dated proof milestones |
@@ -153,8 +158,8 @@ is limited, build the modules in smaller groups with
 
 The researcher confirmed the replicability of this proof on
 December 31, 2026; see [PROVENANCE.md](PROVENANCE.md). The
-programs that generated the certificates are not included and
-are not required for Lean kernel verification.
+programs that generated the certificates are included, but are
+not required for Lean kernel verification.
 
 
 ### Independent theorem and axiom inspection
@@ -213,12 +218,42 @@ From the repository root, execute:
     sha256sum --strict --quiet -c SHA256SUMS
 
 The manifest covers the Lean sources, the build configuration,
-the verification scripts, the research report and the
-publication documents.
+the verification scripts, the research report, the certificate
+programs and the publication documents.
 
 Verified SHA-256 of `P13Cert/Final.lean`:
 
     15888b0d1260fd1e71817d776bedfd07ed36f3cf0177f6487e4e87559fe6c888
+
+## Computational certificate regeneration
+
+The repository also contains the programs and data that
+produced the certificates:
+
+- Generators of the supporting proofs.
+- The far-field search program and its options.
+- The exact replay of the search output and the writer of the
+  Lean modules.
+- A list of all 30,212 subtrees of the search.
+
+These programs are untrusted and are not needed for formal
+verification. They use only files of this repository.
+
+[REGENERATION.md](Research/ExactOptimalityP13/REGENERATION.md) gives the commands, the tests
+and the original cost. As a quick check, the following commands
+regenerate 10 random subtrees and compare them with the
+published library:
+
+    cd Research/ExactOptimalityP13/discovery
+    python3 reproduce13.py --random 10
+
+They need Python 3 and a C++ compiler.
+
+On December 31, 2026 the supporting proofs, the constants, the
+acceptance boxes, the search skeleton and 144 of the
+30,212 subtrees were generated again in a separate folder.
+All of them were identical to the published files. The full
+search, about 727 hours of processor time, was not repeated.
 
 ## Research Provenance
 
@@ -258,10 +293,15 @@ Lake, and the supplied Lean source files. Python, commercial
 optimization solvers, AI systems, and custom verification
 scripts are not required.
 
-The research report and comments in the Lean sources may
-refer to generators, intermediate files or original execution
-logs that are not included. Such references do not imply
-additional requirements for formal verification.
+The optional computational generators and data are retained
+for transparency and certificate regeneration. The complete
+search has not been repeated.
+
+The research report and comments in the source files may
+refer to other projects of the authors, intermediate files or
+original execution logs that are not included. Such references
+do not imply additional requirements for formal verification or
+for certificate regeneration.
 
 The original successful compilation and axiom-audit records
 are supplied under the verification directories.

@@ -1,0 +1,163 @@
+# Ported from Research/ExactOptimalityP16/generators/gen_stress.py by generators/port_geom.py, 2026-12-24. One copy of the contacts (no inversion); rewritten lower part.
+"""Generate parts/F_stress.lean (p = 13): the exact equilibrium stress at the root.
+
+The weights are root coordinates `rv 55 … rv 105` (handoff system, docs/02).  Consequence (S1): if arbitrary centers
+`G` and witnesses `wq u k` satisfy every weighted contact inequality `sqd ≤ s`, then `t* ≤ s`.  The proof is one
+polynomial identity (`key`, checked by `linear_combination`; coefficients computed and re-verified here with sympy)
+plus nonnegativity of the weights.  The corner weight `rv 62` (contact 7) is exactly zero (`w7_zero`).
+Helper functions are those of the p = 16 generator; the identity has one copy of the contacts (no inversion).
+"""
+import sys, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sympy as sp
+import sysdef as S
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'parts', 'F_stress.lean')
+B = S.build()
+EQ, REPS, E = B['eqs'], B['reps'], B['E']
+N, P, NE, NF, T0, U0, W0 = S.N, S.P, S.NE, S.NF, S.T0, S.U0, S.W0
+z = sp.symbols('z0:106')
+gx = sp.symbols('gx0:13'); gy = sp.symbols('gy0:13')
+u = sp.symbols('u0:28')
+LEAN = {}
+for n in range(106): LEAN[z[n]] = 'rv %d' % n
+for i in range(13): LEAN[gx[i]] = '(G %d).1' % i; LEAN[gy[i]] = '(G %d).2' % i
+for f in range(28): LEAN[u[f]] = 'u %d' % f
+
+def poly_sym(p):
+    return sum((sp.Rational(c.numerator, c.denominator) * sp.Mul(*[z[i] for i in m]) for m, c in p.items()), sp.Integer(0))
+
+EQS = [sp.expand(poly_sym(p)) for p in EQ]
+
+def lean_rat(c):
+    c = sp.Rational(c)
+    return '%d' % c.p if c.q == 1 else '(%d / %d)' % (c.p, c.q)
+
+def lean_poly(expr):
+    expr = sp.expand(expr)
+    if expr == 0: return '0'
+    gens = sorted(expr.free_symbols, key=lambda s: s.name)
+    P = sp.Poly(expr, *gens)
+    out = []
+    for mon, c in P.terms():
+        fac = []
+        for g, k in zip(gens, mon):
+            if k == 0: continue
+            fac.append(LEAN[g] if k == 1 else '%s ^ %d' % (('(%s)' % LEAN[g]) if ' ' in LEAN[g] and not LEAN[g].startswith('(') else LEAN[g], k))
+        c = sp.Rational(c)
+        if not fac:
+            term = lean_rat(c); sign = ''
+        else:
+            body = ' * '.join(fac)
+            if c == 1: term = body
+            elif c == -1: term = '-' + body
+            else: term = '%s * %s' % (lean_rat(c), body)
+        out.append(term)
+    s = out[0]
+    for t in out[1:]:
+        s += (' - ' + t[1:]) if t.startswith('-') else (' + ' + t)
+    return s
+
+FREE = [(k, j) for k, r in enumerate(REPS) for j in r['free_axes']]
+assert len(FREE) == NF
+FIDX = {kj: f for f, kj in enumerate(FREE)}
+def wit(k, uu):
+    return [uu[FIDX[(k, j)]] if (k, j) in FIDX else sp.Integer(int(sp.Rational(REPS[k]['point'][j]))) for j in range(2)]
+def wit_lean(k):
+    return '(%s, %s)' % tuple('u %d' % FIDX[(k, j)] if (k, j) in FIDX else '%d' % int(sp.Rational(REPS[k]['point'][j])) for j in range(2))
+def sqd(p, q): return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
+WS = [wit(k, z[U0:U0 + NF]) for k in range(S.NW)]
+FS = [[z[2 * i], z[2 * i + 1]] for i in range(P)]
+G = [[gx[i], gy[i]] for i in range(P)]
+wts = [z[W0 + e] for e in range(NE)]
+t = z[T0]
+E0 = 7   # the zero-weight contact (W4, F0)
+NZ = [e for e in range(NE) if e != E0]
+res = 0; Pl = {}
+for e, (k, l) in enumerate(E):
+    W1 = wit(k, u)
+    P1 = [W1[j] - WS[k][j] + FS[l][j] for j in range(2)]
+    if e != E0: res += wts[e] * (sqd(W1, G[l]) - sqd(P1, G[l]))
+    Pl[e] = '(%s, %s)' % tuple('(u %d - rv %d) + rv %d' % (FIDX[(k, j)], U0 + FIDX[(k, j)], 2 * l + j) if (k, j) in FIDX else 'rv %d' % (2 * l + j) for j in range(2))
+coef = [0] * N
+for e in range(NE): coef[e] = wts[e]
+for i in range(P):
+    for j in range(2): coef[NE + 2 * i + j] = 2 * (G[i][j] - FS[i][j])
+for f in range(NF): coef[NE + 2 * P + f] = 2 * (u[f] - z[U0 + f])
+coef[N - 1] = t
+res = sp.expand(res - t - sum(coef[k] * EQS[k] for k in range(N)))
+Rw, rem = sp.div(res, z[W0 + E0], z[W0 + E0])
+Rw = sp.expand(Rw); assert sp.expand(rem) == 0 and sp.expand(res - Rw * z[W0 + E0]) == 0
+print('key identity verified (sympy); corner-weight coefficient has', len(sp.Add.make_args(Rw)), 'terms')
+
+L = []; w = L.append
+w('/-!\n# S1: the exact equilibrium stress at the root\n\n'
+  'The contact weights are root coordinates (`rv 55 … rv 105`, handoff docs/02): equations `51 … 104` say the\n'
+  'weighted contact vectors are in equilibrium at every center and along every free witness axis, equation `105`\n'
+  'that the weights sum to `1`.  The corner weight `rv 62` (contact `7`) is exactly `0` (`w7_zero`: the three\n'
+  'contacts of center `0` force it), the other 50 are positive (kernel interval evaluation).  Consequence `S1`: if\n'
+  'arbitrary centers `G` and witnesses `wq u k` satisfy the 50 weighted contact inequalities `≤ s`, then `t* ≤ s`.\n'
+  'The proof is one polynomial identity (`key`) checked by `linear_combination`.  Generated by\n'
+  '`generators/gen_stress.py` (coefficients re-verified with sympy).\n-/\n\nnamespace P13\n')
+w('/-- Witnesses with free coordinates `u` (fixed coordinates as in the handoff). -/')
+w('def wq (u : Fin 28 → ℝ) : Fin 23 → Pt := ![%s]\n' % ', '.join(wit_lean(k) for k in range(S.NW)))
+for k in range(N):
+    w('lemma eqE%d : %s = 0 := by\n  have h := eqk %d (by norm_num)\n  have hP : Pr %d = pr%d := rfl\n  rw [hP] at h\n'
+      '  simp only [pr%d, qev, QT.ev, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h\n'
+      '  push_cast at h\n  simp only [rv]\n  linear_combination h' % (k, lean_poly(EQS[k]), k, k, k, k))
+def rposvar(name, n, stmt):
+    w('lemma %s : %s :=\n  rpos (.var %d) _ (by simp [PE.ev, rv]) (by decide +kernel)' % (name, stmt, n))
+for e in NZ: rposvar('wp%d' % e, W0 + e, '0 < rv %d' % (W0 + e))
+rposvar('z32_pos', 32, '0 < rv 32')
+rposvar('a0_pos', 0, '0 < rv 0')
+for nm, n in (('z29_lt', 29), ('b0_lt', 1)):
+    w('lemma %s : 0 < 1 - rv %d :=\n  rpos (.sub (.cst 1) (.var %d)) _ (by simp [PE.ev, rv]) (by decide +kernel)' % (nm, n, n))
+assert E[5] == (3, 0) and E[7] == (4, 0) and E[11] == (6, 0) and FIDX[(3, 1)] == 2 and FIDX[(6, 0)] == 5
+assert [e for e in range(NE) if E[e][1] == 0] == [5, 7, 11]
+w("""
+/-- The corner contact `(W4, F0)` carries zero weight, exactly: center `0 = (a, b)` touches `W4 = (0, 1)`,
+`W3 = (0, z29)` and `W6 = (z32, 1)`, so `z32 = 2a`, `z29 + 1 = 2b`, and its two equilibrium equations give
+`w5 + w7 - w11 = 0 = w7 - w5 + w11`. -/
+lemma w7_zero : rv 62 = 0 := by
+  have h32 : rv 32 = 2 * rv 0 := by
+    have h : rv 32 * (rv 32 - 2 * rv 0) = 0 := by linear_combination eqE11 - eqE7
+    rcases mul_eq_zero.1 h with h | h
+    · exact absurd h z32_pos.ne'
+    · linarith
+  have h29 : rv 29 + 1 = 2 * rv 1 := by
+    have h : (1 - rv 29) * (rv 29 + 1 - 2 * rv 1) = 0 := by linear_combination eqE7 - eqE5
+    rcases mul_eq_zero.1 h with h | h
+    · exact absurd h z29_lt.ne'
+    · linarith
+  have hx : rv 0 * (rv 60 + rv 62 - rv 66) = 0 := by linear_combination eqE51 + rv 66 * h32
+  have hy : (1 - rv 1) * (rv 62 - rv 60 + rv 66) = 0 := by linear_combination (-1 : ℝ) * eqE52 - rv 60 * h29
+  have hx' := (mul_eq_zero.1 hx).resolve_left a0_pos.ne'
+  have hy' := (mul_eq_zero.1 hy).resolve_left b0_lt.ne'
+  linarith
+""")
+w('lemma wsum : %s = 1 := by linear_combination eqE105 - w7_zero\n' % ' + '.join('rv %d' % (W0 + e) for e in NZ))
+w('/-- **S1.** Fifty weighted contacts bound `t*`. -/')
+w('theorem S1 (G : Fin 13 → Pt) (u : Fin 28 → ℝ) (s : ℝ)\n'
+  '    (h : ∀ e : Fin 51, e ≠ 7 → sqd (wq u (ctc e).1) (G (ctc e).2) ≤ s) : rt ≤ s := by')
+Tl, Ql = [], []
+for e in NZ:
+    k, l = E[e]
+    A = 'sqd %s (G %d)' % (wit_lean(k), l)
+    T = 'rv %d * %s' % (W0 + e, A); Qq = 'rv %d * sqd %s (G %d)' % (W0 + e, Pl[e], l)
+    w('  have h%d : %s ≤ s := h %d (by decide)' % (e, A, e))
+    w('  have t%d : %s ≤ rv %d * s := mul_le_mul_of_nonneg_left h%d wp%d.le' % (e, T, W0 + e, e, e))
+    w('  have q%d : 0 ≤ %s := mul_nonneg wp%d.le (sqd_nonneg _ _)' % (e, Qq, e))
+    Tl.append(T); Ql.append(Qq)
+lc = ' + '.join('(%s) * eqE%d' % (lean_poly(coef[k]), k) for k in range(N)) + ' + (%s) * w7_zero' % lean_poly(Rw)
+w('  have key : %s = rt + (%s) := by\n    simp only [sqd, rt]\n    linear_combination %s' % (' + '.join(Tl), ' + '.join(Ql), lc))
+w('  have hs : %s = s := by linear_combination s * wsum' % ' + '.join('rv %d * s' % (W0 + e) for e in NZ))
+def chain(op, xs):
+    r = xs[0]
+    for x in xs[1:]: r = '%s (%s) %s' % (op, r, x)
+    return r
+w('  have hT := %s' % chain('add_le_add', ['t%d' % e for e in NZ]))
+w('  have hQ := %s' % chain('add_nonneg', ['q%d' % e for e in NZ]))
+w('  exact (le_add_of_nonneg_right hQ).trans (key.symm.le.trans (hT.trans hs.le))')
+w('\nend P13\n')
+open(OUT, 'w').write('\n'.join(L)); print('wrote', OUT, len(L), 'lines')

@@ -1,0 +1,511 @@
+{
+  "status": "NUMERICAL",
+  "vertices": [
+    {
+      "point": [
+        0,
+        0
+      ],
+      "owners": [
+        10
+      ],
+      "kind": "corner",
+      "tight": true,
+      "squared_distance": 0.03775729769141834
+    },
+    {
+      "point": [
+        0,
+        1
+      ],
+      "owners": [
+        0
+      ],
+      "kind": "corner",
+      "tight": true,
+      "squared_distance": 0.03775729769141833
+    },
+    {
+      "point": [
+        1,
+        0
+      ],
+      "owners": [
+        12
+      ],
+      "kind": "corner",
+      "tight": true,
+      "squared_distance": 0.037757297691418355
+    },
+    {
+      "point": [
+        1,
+        1
+      ],
+      "owners": [
+        2
+      ],
+      "kind": "corner",
+      "tight": true,
+      "squared_distance": 0.03775729769141833
+    },
+    {
+      "point": [
+        0.32111924660984725,
+        1.0
+      ],
+      "owners": [
+        0,
+        1
+      ],
+      "kind": [
+        "side",
+        0,
+        1,
+        1,
+        1
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141833
+    },
+    {
+      "point": [
+        0.0,
+        0.7811127682517834
+      ],
+      "owners": [
+        0,
+        3
+      ],
+      "kind": [
+        "side",
+        0,
+        3,
+        0,
+        0
+      ],
+      "tight": true,
+      "squared_distance": 0.037757297691418334
+    },
+    {
+      "point": [
+        0.6599703147404691,
+        1.0
+      ],
+      "owners": [
+        1,
+        2
+      ],
+      "kind": [
+        "side",
+        1,
+        2,
+        1,
+        1
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141831
+    },
+    {
+      "point": [
+        1.0,
+        0.8118271966835326
+      ],
+      "owners": [
+        2,
+        5
+      ],
+      "kind": [
+        "side",
+        2,
+        5,
+        0,
+        1
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141824
+    },
+    {
+      "point": [
+        0.0,
+        0.6070776926878815
+      ],
+      "owners": [
+        3,
+        6
+      ],
+      "kind": [
+        "side",
+        3,
+        6,
+        0,
+        0
+      ],
+      "tight": true,
+      "squared_distance": 0.037757297691418334
+    },
+    {
+      "point": [
+        1.0,
+        0.5581067725283584
+      ],
+      "owners": [
+        5,
+        9
+      ],
+      "kind": [
+        "side",
+        5,
+        9,
+        0,
+        1
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141829
+    },
+    {
+      "point": [
+        0.0,
+        0.2190174247744236
+      ],
+      "owners": [
+        6,
+        10
+      ],
+      "kind": [
+        "side",
+        6,
+        10,
+        0,
+        0
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141833
+    },
+    {
+      "point": [
+        1.0,
+        0.1718375452051003
+      ],
+      "owners": [
+        9,
+        12
+      ],
+      "kind": [
+        "side",
+        9,
+        12,
+        0,
+        1
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141835
+    },
+    {
+      "point": [
+        0.32103046336890384,
+        0.0
+      ],
+      "owners": [
+        10,
+        11
+      ],
+      "kind": [
+        "side",
+        10,
+        11,
+        1,
+        0
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141831
+    },
+    {
+      "point": [
+        0.6514299943719217,
+        0.0
+      ],
+      "owners": [
+        11,
+        12
+      ],
+      "kind": [
+        "side",
+        11,
+        12,
+        1,
+        0
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141831
+    },
+    {
+      "point": [
+        0.3296465378433285,
+        0.8032267649094911
+      ],
+      "owners": [
+        0,
+        1,
+        3
+      ],
+      "kind": [
+        "triple",
+        0,
+        1,
+        3
+      ],
+      "tight": false,
+      "squared_distance": 0.036216847060599335
+    },
+    {
+      "point": [
+        0.6605596233049235,
+        0.8107700956834005
+      ],
+      "owners": [
+        1,
+        2,
+        4
+      ],
+      "kind": [
+        "triple",
+        1,
+        2,
+        4
+      ],
+      "tight": true,
+      "squared_distance": 0.037757297691418265
+    },
+    {
+      "point": [
+        0.3540242215209922,
+        0.7665834536214199
+      ],
+      "owners": [
+        1,
+        3,
+        4
+      ],
+      "kind": [
+        "triple",
+        1,
+        3,
+        4
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141827
+    },
+    {
+      "point": [
+        0.6846142672009706,
+        0.7792409498796363
+      ],
+      "owners": [
+        2,
+        4,
+        5
+      ],
+      "kind": [
+        "triple",
+        2,
+        4,
+        5
+      ],
+      "tight": false,
+      "squared_distance": 0.03717865557701444
+    },
+    {
+      "point": [
+        0.3437538590014056,
+        0.6000088288115991
+      ],
+      "owners": [
+        3,
+        4,
+        7
+      ],
+      "kind": [
+        "triple",
+        3,
+        4,
+        7
+      ],
+      "tight": true,
+      "squared_distance": 0.0377572976914183
+    },
+    {
+      "point": [
+        0.17544350286912763,
+        0.5051568235564367
+      ],
+      "owners": [
+        3,
+        6,
+        7
+      ],
+      "kind": [
+        "triple",
+        3,
+        6,
+        7
+      ],
+      "tight": false,
+      "squared_distance": 0.03570062688119201
+    },
+    {
+      "point": [
+        0.6923460805645298,
+        0.5753886284495042
+      ],
+      "owners": [
+        4,
+        5,
+        8
+      ],
+      "kind": [
+        "triple",
+        4,
+        5,
+        8
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141826
+    },
+    {
+      "point": [
+        0.5098514250322358,
+        0.4829945085447789
+      ],
+      "owners": [
+        4,
+        7,
+        8
+      ],
+      "kind": [
+        "triple",
+        4,
+        7,
+        8
+      ],
+      "tight": false,
+      "squared_distance": 0.03611250306580283
+    },
+    {
+      "point": [
+        0.8314521594747896,
+        0.49183237094431675
+      ],
+      "owners": [
+        5,
+        8,
+        9
+      ],
+      "kind": [
+        "triple",
+        5,
+        8,
+        9
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141831
+    },
+    {
+      "point": [
+        0.17098446318213875,
+        0.30353884634394074
+      ],
+      "owners": [
+        6,
+        7,
+        10
+      ],
+      "kind": [
+        "triple",
+        6,
+        7,
+        10
+      ],
+      "tight": true,
+      "squared_distance": 0.037757297691418314
+    },
+    {
+      "point": [
+        0.4966994603680997,
+        0.29633524218532503
+      ],
+      "owners": [
+        7,
+        8,
+        11
+      ],
+      "kind": [
+        "triple",
+        7,
+        8,
+        11
+      ],
+      "tight": true,
+      "squared_distance": 0.03775729769141833
+    },
+    {
+      "point": [
+        0.325714997185961,
+        0.21181382061580784
+      ],
+      "owners": [
+        7,
+        10,
+        11
+      ],
+      "kind": [
+        "triple",
+        7,
+        10,
+        11
+      ],
+      "tight": true,
+      "squared_distance": 0.0377572976914183
+    },
+    {
+      "point": [
+        0.8190473876723717,
+        0.2710009578061737
+      ],
+      "owners": [
+        8,
+        9,
+        12
+      ],
+      "kind": [
+        "triple",
+        8,
+        9,
+        12
+      ],
+      "tight": false,
+      "squared_distance": 0.03429987229637412
+    },
+    {
+      "point": [
+        0.6605152316844518,
+        0.18822388083114627
+      ],
+      "owners": [
+        8,
+        11,
+        12
+      ],
+      "kind": [
+        "triple",
+        8,
+        11,
+        12
+      ],
+      "tight": true,
+      "squared_distance": 0.037757297691418314
+    }
+  ],
+  "stress_rank": 51,
+  "contact_count": 51
+}

@@ -1,0 +1,327 @@
+{
+  "status": "exact conservative matching enumeration for candidate root box at U; not a global label normalization proof",
+  "anchor_stabilizer": [
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      true,
+      true
+    ]
+  ],
+  "images": [
+    {
+      "transform_swap_flipx_flipy": [
+        false,
+        false,
+        false
+      ],
+      "labels_to_root_indices": [
+        5,
+        1,
+        7,
+        8,
+        6,
+        4,
+        3,
+        12,
+        11,
+        10,
+        2,
+        0,
+        9
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        false,
+        false,
+        false
+      ],
+      "labels_to_root_indices": [
+        5,
+        1,
+        7,
+        9,
+        6,
+        4,
+        3,
+        12,
+        11,
+        10,
+        2,
+        0,
+        8
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        false,
+        false,
+        true
+      ],
+      "labels_to_root_indices": [
+        9,
+        11,
+        4,
+        5,
+        3,
+        8,
+        7,
+        2,
+        1,
+        0,
+        12,
+        10,
+        6
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        false,
+        true,
+        false
+      ],
+      "labels_to_root_indices": [
+        3,
+        1,
+        8,
+        7,
+        9,
+        4,
+        5,
+        10,
+        11,
+        12,
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        false,
+        true,
+        true
+      ],
+      "labels_to_root_indices": [
+        6,
+        11,
+        4,
+        3,
+        5,
+        7,
+        8,
+        0,
+        1,
+        2,
+        10,
+        12,
+        9
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        false,
+        true,
+        true
+      ],
+      "labels_to_root_indices": [
+        6,
+        11,
+        4,
+        3,
+        5,
+        7,
+        9,
+        0,
+        1,
+        2,
+        10,
+        12,
+        8
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        false,
+        false
+      ],
+      "labels_to_root_indices": [
+        2,
+        9,
+        7,
+        1,
+        11,
+        4,
+        8,
+        0,
+        6,
+        10,
+        5,
+        12,
+        3
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        false,
+        false
+      ],
+      "labels_to_root_indices": [
+        2,
+        9,
+        7,
+        3,
+        11,
+        4,
+        8,
+        0,
+        6,
+        10,
+        5,
+        12,
+        1
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        false,
+        true
+      ],
+      "labels_to_root_indices": [
+        1,
+        6,
+        8,
+        4,
+        12,
+        3,
+        11,
+        2,
+        5,
+        9,
+        0,
+        10,
+        7
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        false,
+        true
+      ],
+      "labels_to_root_indices": [
+        1,
+        6,
+        8,
+        4,
+        12,
+        7,
+        11,
+        2,
+        5,
+        9,
+        0,
+        10,
+        3
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        true,
+        false
+      ],
+      "labels_to_root_indices": [
+        12,
+        5,
+        3,
+        11,
+        1,
+        8,
+        4,
+        10,
+        6,
+        0,
+        9,
+        2,
+        7
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        true,
+        false
+      ],
+      "labels_to_root_indices": [
+        12,
+        5,
+        7,
+        11,
+        1,
+        8,
+        4,
+        10,
+        6,
+        0,
+        9,
+        2,
+        3
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        true,
+        true
+      ],
+      "labels_to_root_indices": [
+        11,
+        6,
+        4,
+        8,
+        2,
+        7,
+        1,
+        12,
+        9,
+        5,
+        10,
+        0,
+        3
+      ]
+    },
+    {
+      "transform_swap_flipx_flipy": [
+        true,
+        true,
+        true
+      ],
+      "labels_to_root_indices": [
+        11,
+        6,
+        4,
+        8,
+        2,
+        7,
+        3,
+        12,
+        9,
+        5,
+        10,
+        0,
+        1
+      ]
+    }
+  ],
+  "threshold_squared": "377572976914183373663856419993808488641/10000000000000000000000000000000000000000",
+  "notes": "For a production threshold THq >= U^2, recompute edges using THq. Accept all relevant images or formally prove reduction. Near-field boxes must be certified for arbitrary perturbed centers. All eight transforms are considered; do not impose symmetry on the asymmetric candidate."
+}

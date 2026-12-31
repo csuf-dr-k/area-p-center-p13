@@ -1,0 +1,1 @@
+k4 mwrfix tsplit msplit=4 regpad regq mwrrlo=0.174449 mwralt=3 safe nostress nolag nor accfile=runs/acc/acc13.txt dfsdepth=200 tiplean tipbest=2 tipdrop=4 altsep=16 cpr=0.05 mwrw=0.8 optcache memo pool opttry=100 pd ff msplit=16 xlook=26 sfilt accpeel=0.05 marg=5e-7

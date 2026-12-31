@@ -7,6 +7,7 @@ Status per claim: see `RESULTS.md`.
 - [x] Citations checked against the original sources on 2026-12-31: Nurmela and Östergård (2000), Table 1 and Section 4
 - [x] Author list, order and metadata: as in the p <= 10 releases
 - [x] Licenses: Apache-2.0 and CC BY 4.0
+- [x] Certificate programs included and tested: see `Research/ExactOptimalityP13/REGENERATION.md`
 - [x] Entire reachable history, tags, issues and Actions checked for restricted material on 2026-12-31
 - [x] Public repository and Zenodo release: authorized by Pawel Kalczynski on 2026-12-31
 - [ ] Zenodo release and DOI: recorded here after the release

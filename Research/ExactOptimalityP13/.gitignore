@@ -1,0 +1,6 @@
+# Output of the certificate programs (see REGENERATION.md)
+/P13Main.lean
+/discovery/loc13m_prod*
+/discovery/runs/build/
+/discovery/runs/prod/
+/discovery/runs/reproduce/

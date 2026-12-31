@@ -33,17 +33,20 @@ Research handoff (ZIP, sha256 recorded) with the theorem contract for p = 13; fo
 ## Replication
 
 On December 31, 2026 the researcher, Pawel Kalczynski, reported that the replicability of the exact proof for
-p = 13 is confirmed. This entry records that report. The logs of that run are not included here, and the milestone
-records above remain the evidence of the original verification. Replication is not an independent human review of
-the mathematics.
+p = 13 is confirmed. This entry records that report. The logs of that run are not included here.
+The milestone records above remain the evidence of the original verification.
+Replication is not an independent human review of the mathematics.
 
 ## Publication changes
 
 Baseline commit before the publication changes: `28756019d0529c5a4a17dc67c17dd0c259c66649`
 
 On December 31, 2026, `README.md` was rewritten in the format of the p <= 10 repositories, `REFERENCES.md` was
-added, and `CITATION.cff`, `THIRD_PARTY.md`, `RELEASE_CHECKLIST.md` and this section were updated. Their
-`SHA256SUMS` entries were refreshed. The Lean sources, certificates, dependency pins, verification scripts,
+added, and `CITATION.cff`, `THIRD_PARTY.md`, `RELEASE_CHECKLIST.md` and this section were updated.
+The programs and data that generated the certificates were added on the same day; `Research/ExactOptimalityP13/REGENERATION.md`
+describes them, the changes made to two of them, and the tests.
+
+The `SHA256SUMS` entries were refreshed. The Lean sources, certificates, dependency pins, verification scripts,
 research report and milestone records are unchanged from the baseline commit.
 
 Git timestamps alone are not proof of public priority.

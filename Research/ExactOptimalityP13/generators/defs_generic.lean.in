@@ -1,0 +1,29 @@
+open Set Filter Topology
+
+/-- Points of the plane. -/
+abbrev Pt := ℝ × ℝ
+
+/-- Squared Euclidean distance. -/
+def sqd (u v : Pt) : ℝ := (u.1 - v.1) ^ 2 + (u.2 - v.2) ^ 2
+
+/-- The closed unit square `[0,1]²`. -/
+def Q : Set Pt := {x | 0 ≤ x.1 ∧ x.1 ≤ 1 ∧ 0 ≤ x.2 ∧ x.2 ≤ 1}
+
+/-- `F` covers `S` with closed disks of radius `r`. -/
+def Cover {p : ℕ} (S : Set Pt) (F : Fin p → Pt) (r : ℝ) : Prop :=
+  0 ≤ r ∧ ∀ v ∈ S, ∃ i, sqd v (F i) ≤ r ^ 2
+
+/-- Feasible radii, centers constrained to `Q`. -/
+def Feas (p : ℕ) (S : Set Pt) : Set ℝ :=
+  {r | ∃ F : Fin p → Pt, (∀ i, F i ∈ Q) ∧ Cover S F r}
+
+/-- The p-center radius of `S` (centers in `Q`). -/
+noncomputable def rho (p : ℕ) (S : Set Pt) : ℝ := sInf (Feas p S)
+
+lemma sqd_nonneg (u v : Pt) : 0 ≤ sqd u v := by unfold sqd; positivity
+
+/-! ## The candidate system (handoff `docs/02`) -/
+
+/-- Coordinate `j` of a point (`j = 0`: first coordinate, `j = 1`: second). -/
+def crd (p : Pt) (j : Fin 2) : ℝ := if j = 0 then p.1 else p.2
+

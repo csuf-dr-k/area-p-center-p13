@@ -1,0 +1,432 @@
+{
+  "status": "EXACT interval signs conditional on root; not Lean; convex polygon lemma and incidence equations to formalize",
+  "vertex_order": "23 root witnesses, then 5 slack circumcenters",
+  "slack_owner_triples": [
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      2,
+      4,
+      5
+    ],
+    [
+      3,
+      6,
+      7
+    ],
+    [
+      4,
+      7,
+      8
+    ],
+    [
+      8,
+      9,
+      12
+    ]
+  ],
+  "cells": [
+    {
+      "center": 0,
+      "vertices_ccw": [
+        3,
+        23,
+        6,
+        4
+      ],
+      "edges": [
+        {
+          "neighbor": 3
+        },
+        {
+          "neighbor": 1
+        },
+        {
+          "square_side": [
+            1,
+            1
+          ]
+        },
+        {
+          "square_side": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "center": 1,
+      "vertices_ccw": [
+        23,
+        10,
+        13,
+        14,
+        6
+      ],
+      "edges": [
+        {
+          "neighbor": 3
+        },
+        {
+          "neighbor": 4
+        },
+        {
+          "neighbor": 2
+        },
+        {
+          "square_side": [
+            1,
+            1
+          ]
+        },
+        {
+          "neighbor": 0
+        }
+      ]
+    },
+    {
+      "center": 2,
+      "vertices_ccw": [
+        13,
+        24,
+        21,
+        22,
+        14
+      ],
+      "edges": [
+        {
+          "neighbor": 4
+        },
+        {
+          "neighbor": 5
+        },
+        {
+          "square_side": [
+            0,
+            1
+          ]
+        },
+        {
+          "square_side": [
+            1,
+            1
+          ]
+        },
+        {
+          "neighbor": 1
+        }
+      ]
+    },
+    {
+      "center": 3,
+      "vertices_ccw": [
+        2,
+        25,
+        9,
+        10,
+        23,
+        3
+      ],
+      "edges": [
+        {
+          "neighbor": 6
+        },
+        {
+          "neighbor": 7
+        },
+        {
+          "neighbor": 4
+        },
+        {
+          "neighbor": 1
+        },
+        {
+          "neighbor": 0
+        },
+        {
+          "square_side": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "center": 4,
+      "vertices_ccw": [
+        9,
+        26,
+        16,
+        24,
+        13,
+        10
+      ],
+      "edges": [
+        {
+          "neighbor": 7
+        },
+        {
+          "neighbor": 8
+        },
+        {
+          "neighbor": 5
+        },
+        {
+          "neighbor": 2
+        },
+        {
+          "neighbor": 1
+        },
+        {
+          "neighbor": 3
+        }
+      ]
+    },
+    {
+      "center": 5,
+      "vertices_ccw": [
+        16,
+        17,
+        20,
+        21,
+        24
+      ],
+      "edges": [
+        {
+          "neighbor": 8
+        },
+        {
+          "neighbor": 9
+        },
+        {
+          "square_side": [
+            0,
+            1
+          ]
+        },
+        {
+          "neighbor": 2
+        },
+        {
+          "neighbor": 4
+        }
+      ]
+    },
+    {
+      "center": 6,
+      "vertices_ccw": [
+        1,
+        5,
+        25,
+        2
+      ],
+      "edges": [
+        {
+          "neighbor": 10
+        },
+        {
+          "neighbor": 7
+        },
+        {
+          "neighbor": 3
+        },
+        {
+          "square_side": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "center": 7,
+      "vertices_ccw": [
+        5,
+        8,
+        11,
+        26,
+        9,
+        25
+      ],
+      "edges": [
+        {
+          "neighbor": 10
+        },
+        {
+          "neighbor": 11
+        },
+        {
+          "neighbor": 8
+        },
+        {
+          "neighbor": 4
+        },
+        {
+          "neighbor": 3
+        },
+        {
+          "neighbor": 6
+        }
+      ]
+    },
+    {
+      "center": 8,
+      "vertices_ccw": [
+        11,
+        15,
+        27,
+        17,
+        16,
+        26
+      ],
+      "edges": [
+        {
+          "neighbor": 11
+        },
+        {
+          "neighbor": 12
+        },
+        {
+          "neighbor": 9
+        },
+        {
+          "neighbor": 5
+        },
+        {
+          "neighbor": 4
+        },
+        {
+          "neighbor": 7
+        }
+      ]
+    },
+    {
+      "center": 9,
+      "vertices_ccw": [
+        27,
+        19,
+        20,
+        17
+      ],
+      "edges": [
+        {
+          "neighbor": 12
+        },
+        {
+          "square_side": [
+            0,
+            1
+          ]
+        },
+        {
+          "neighbor": 5
+        },
+        {
+          "neighbor": 8
+        }
+      ]
+    },
+    {
+      "center": 10,
+      "vertices_ccw": [
+        0,
+        7,
+        8,
+        5,
+        1
+      ],
+      "edges": [
+        {
+          "square_side": [
+            1,
+            0
+          ]
+        },
+        {
+          "neighbor": 11
+        },
+        {
+          "neighbor": 7
+        },
+        {
+          "neighbor": 6
+        },
+        {
+          "square_side": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "center": 11,
+      "vertices_ccw": [
+        7,
+        12,
+        15,
+        11,
+        8
+      ],
+      "edges": [
+        {
+          "square_side": [
+            1,
+            0
+          ]
+        },
+        {
+          "neighbor": 12
+        },
+        {
+          "neighbor": 8
+        },
+        {
+          "neighbor": 7
+        },
+        {
+          "neighbor": 10
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "vertices_ccw": [
+        12,
+        18,
+        19,
+        27,
+        15
+      ],
+      "edges": [
+        {
+          "square_side": [
+            1,
+            0
+          ]
+        },
+        {
+          "square_side": [
+            0,
+            1
+          ]
+        },
+        {
+          "neighbor": 9
+        },
+        {
+          "neighbor": 8
+        },
+        {
+          "neighbor": 11
+        }
+      ]
+    }
+  ],
+  "min_strict_orientation": "230789207785099750602739984146709246461101716653762225362522770588778143366871299957305020117532144397334209476763478103208683159453100379313241394969069749/52014185215441100175779574956629175011866763541569843954641345704727115313818600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "min_slack_radius_squared_gap": "12309453061378111191597033202675295367648432688552265521585250385150612008403644345932756899122637096476757677573952035139582117302227914539676624543899131788940256676557506238156644638024239734886132835916641080311728023170780506079/21272998896843068645538893013531916605697361427434513350892085721742766603154741445540805783692266572213492745085789737270444383679031082521175035368539396750400000000000000000000000000000000000000000000000000000000000000000000000000000"
+}
