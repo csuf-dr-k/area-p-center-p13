@@ -10,5 +10,5 @@ Status per claim: see `RESULTS.md`.
 - [x] Certificate programs included and tested: see `Research/ExactOptimalityP13/REGENERATION.md`
 - [x] Entire reachable history, tags, issues and Actions checked for restricted material on 2026-12-31
 - [x] Public repository and Zenodo release: authorized by Pawel Kalczynski on 2026-12-31
-- [ ] Zenodo release and DOI: recorded here after the release
+- [x] Zenodo deposit: version DOI 10.5281/zenodo.25836257, release `v1.0.0`, 2026-12-31
 - [ ] Independent human mathematical review

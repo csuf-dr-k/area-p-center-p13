@@ -49,4 +49,7 @@ describes them, the changes made to two of them, and the tests.
 The `SHA256SUMS` entries were refreshed. The Lean sources, certificates, dependency pins, verification scripts,
 research report and milestone records are unchanged from the baseline commit.
 
+After the release, the DOI was added to `README.md`, `CITATION.cff`, `RELEASE_CHECKLIST.md` and this file, and
+their `SHA256SUMS` entries were refreshed. Release `v1.0.0`: commit `feee262947c43fac7459c11cc15d3e487630bc9b`, DOI 10.5281/zenodo.25836257.
+
 Git timestamps alone are not proof of public priority.
